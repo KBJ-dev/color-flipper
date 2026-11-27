@@ -32,6 +32,6 @@ To run this project locally:
 
 ## 👨‍💻 Author
 
-Abu Dharr
+KBJ
 
 Built with curiosity, consistency, and a passion for learning JavaScript.
