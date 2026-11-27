@@ -1,7 +1,10 @@
 let changeButton = document.getElementById("change-btn");
 let copyButton = document.getElementById("copy-btn");
-let colorName = document.getElementById("color-name");
 let message = document.getElementById("message");
+let colorPicker = document.getElementById("color-picker");
+let colorValue = document.getElementById("color-value");
+let currentColor = colorPicker.value;
+
 
 const colors = [
     "#FF5733",
@@ -21,25 +24,63 @@ const colors = [
     "#BDC3C7"
 ];
 
-let currentColor = "white";
+let index = 0;
+
+colorPicker.addEventListener("change", function () {
+    let selectedColor = colorPicker.value;
+
+    let selectedIndex = colors.indexOf(selectedColor);
+    if (selectedIndex !== -1) {
+        index = selectedIndex;
+    }
+    currentColor = selectedColor;
+    document.body.style.background = selectedColor;
+    colorValue.textContent = selectedColor;
+
+});
+
+
+
+
+let nextButton = document.getElementById("next-btn");
+nextButton.addEventListener("click", function () {
+    index = (index + 1) % colors.length;
+    currentColor = colors[index];
+    document.body.style.background = currentColor;
+    colorValue.textContent = currentColor;
+    colorPicker.value = currentColor;
+
+});
 
 changeButton.addEventListener("click", function () {
-    console.log("Button clicked!");
     let randomColor = colors[Math.floor(Math.random() * colors.length)];
+    let selectedIndex = colors.indexOf(randomColor);
+    if (selectedIndex !== -1) {
+        index = selectedIndex;
+    }
     currentColor = randomColor;
     document.body.style.background = randomColor;
-    colorName.textContent = `Background Color: ${randomColor}`;
+    colorValue.textContent = randomColor;
+    colorPicker.value = randomColor;
 });
 
 copyButton.addEventListener("click", function () {
 
-     navigator.clipboard.writeText(currentColor);
-
-    message.textContent = "✅ Copied!";
-    message.style.opacity = "1";
+     navigator.clipboard.writeText(currentColor)
+    .then(function () {
+        message.textContent = "✅ Copied!";
+        message.style.opacity = "1";
+    })
+    .catch(function () {
+        message.textContent = "❌ Failed to copy!";
+        message.style.opacity = "1";
+    })
+    .finally(function () {
+    
 
     setTimeout(function () {
         message.style.opacity = "0";
         message.textContent = "";
     }, 2000);
+ });
 });
